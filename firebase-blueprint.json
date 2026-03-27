@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "announcement": {
+      "title": "announcement",
+      "description": "A system announcement",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the announcement" },
+        "content": { "type": "string", "description": "Content of the announcement" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time" },
+        "authorUid": { "type": "string", "description": "UID of the admin who created it" }
+      },
+      "required": ["title", "content", "createdAt", "authorUid"]
+    }
+  },
+  "firestore": {
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "announcement" },
+      "description": "Collection of system announcements"
+    }
+  }
+}
